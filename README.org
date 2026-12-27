@@ -1,4 +1,4 @@
-#+author: Naoya Yamashita
+#+author: conao3
 
 #+html: <p align="center"><img src="docs/assets/banner.png" alt="iceberg-theme.el: Emacs port of cocopon&#x27;s iceberg.vim, a dark blue color theme" width="880"></p>
 
@@ -6,32 +6,19 @@
 
 #+html: <p align="center"><a href="https://github.com/conao3/iceberg-theme.el/actions/workflows/test.yml"><img src="https://github.com/conao3/iceberg-theme.el/actions/workflows/test.yml/badge.svg?branch=master" alt="CI"></a> <a href="https://elispore.conao3.com/?q=repo:conao3/iceberg-theme.el"><img src="https://img.shields.io/static/v1?label=elispore&amp;message=iceberg-theme.el&amp;color=c96442" alt="Elispore"></a> <a href="https://github.com/conao3/iceberg-theme.el/releases"><img src="https://img.shields.io/github/v/tag/conao3/iceberg-theme.el" alt="Latest tag"></a> <a href="LICENSE"><img src="https://img.shields.io/github/license/conao3/iceberg-theme.el" alt="License"></a> <a href="iceberg-theme.el"><img src="https://img.shields.io/badge/Emacs-28.1%2B-7F5AB6" alt="Emacs 28.1+"></a> <a href="https://github.com/conao3/iceberg-theme.el/stargazers"><img src="https://img.shields.io/github/stars/conao3/iceberg-theme.el?style=flat" alt="GitHub stars"></a></p>
 
-#+html: <p align="center"><a href="#features">Features</a> | <a href="#installation">Installation</a> | <a href="#contributing">Contributing</a> | <a href="#license">License</a></p>
+#+html: <p align="center"><a href="#quick-start">Quick Start</a> | <a href="#features">Features</a> | <a href="#development">Development</a> | <a href="#license">License</a></p>
 
 #+html: <h1>iceberg-theme.el</h1>
 
-A dark blue color theme for Emacs, designed to be easy on the eyes during long coding sessions.
-
-This is an Emacs port of [[https://github.com/cocopon/iceberg.vim][iceberg.vim]] by [[https://github.com/cocopon][cocopon]].
+High-contrast dark themes cause eye fatigue during long Emacs sessions. =iceberg-theme.el= brings [[https://github.com/cocopon/iceberg.vim][iceberg.vim]]'s cool, low-glare dark blue palette by [[https://github.com/cocopon][cocopon]] to Emacs on top of [[https://github.com/bbatsov/solarized-emacs][solarized-theme]], with coordinated faces for modern Emacs modes.
 
 [[https://github.com/conao3/iceberg-theme.el][https://raw.githubusercontent.com/conao3/files/master/blob/iceberg-theme.el/iceberg-theme.png]]
 
-* Features
+* Quick Start
 
-- Dark blue color palette optimized for readability
-- Built on top of the solarized-theme framework
-- Coordinated line, indicator, and word-level colors in Diff mode
-- Palette-matched completions, tab groups, Eglot hints, and modern Font Lock faces
-- Face customizations for Markdown, Org mode, Haskell, PHP, and web development
+Requires Emacs 28.1+ and [[https://github.com/bbatsov/solarized-emacs][solarized-theme]] 2.1.0+.
 
-* Requirements
-
-- Emacs 28.1 or later
-- [[https://github.com/bbatsov/solarized-emacs][solarized-theme]] 2.1.0 or later
-
-* Installation
-
-** Using leaf (recommended)
+** With leaf (recommended)
 
 #+begin_src emacs-lisp
 (leaf iceberg-theme
@@ -40,7 +27,7 @@ This is an Emacs port of [[https://github.com/cocopon/iceberg.vim][iceberg.vim]]
   (load-theme 'iceberg t))
 #+end_src
 
-** Using use-package
+** With use-package
 
 #+begin_src emacs-lisp
 (use-package iceberg-theme
@@ -49,68 +36,42 @@ This is an Emacs port of [[https://github.com/cocopon/iceberg.vim][iceberg.vim]]
   (load-theme 'iceberg t))
 #+end_src
 
-The =iceberg= and =solarized-iceberg-dark= theme names share the same
-palette. Existing configurations that call =iceberg-theme-create-theme-file=
-still work.
-
 ** Manual installation
 
-Install =solarized-theme=, then clone this repository and add it to your theme load path:
+Install =solarized-theme=, clone this repository, and add it to =custom-theme-load-path=:
 
 #+begin_src emacs-lisp
 (add-to-list 'custom-theme-load-path "/path/to/iceberg-theme.el")
 (load-theme 'iceberg t)
 #+end_src
 
-* Contributing
+Both =iceberg= and =solarized-iceberg-dark= load the same palette. Configurations that call =iceberg-theme-create-theme-file= continue to work.
 
-Contributions are welcome. Please feel free to open issues or submit pull requests.
+* Features
 
-** Development Setup
+- Calm dark blue palette tuned for readability in long editing sessions
+- Built on =solarized-theme= for broad coverage across built-in and third-party packages
+- Coordinated line, indicator, and word-level colors in =diff-mode=
+- Palette-matched completions, tab groups, Eglot hints, and modern Font Lock faces
+- Tailored faces for Markdown, Org mode, Haskell, PHP, and web development
 
-1. Install [[https://github.com/cask/cask][Cask]] for dependency management:
+* Development
 
-   #+begin_src shell
-   # macOS
-   brew install cask
-
-   # Manual installation
-   git clone https://github.com/cask/cask ~/.cask
-   export PATH="$HOME/.cask/bin:$PATH"
-   #+end_src
-
-2. Clone the repository and install dependencies:
-
-   #+begin_src shell
-   git clone https://github.com/conao3/iceberg-theme.el
-   cd iceberg-theme.el
-   cask install
-   #+end_src
-
-** Testing
-
-Run the same lint and tests as CI with:
+Install [[https://github.com/cask/cask][Cask]], install dependencies, and run the CI checks:
 
 #+begin_src shell
+git clone https://github.com/conao3/iceberg-theme.el
+cd iceberg-theme.el
+cask install
 make check
 #+end_src
 
-If you already have a local checkout or installation of =solarized-theme=,
-run Checkdoc, strict byte compilation, and ERT without Cask or network access:
+To run Checkdoc, strict byte compilation, and ERT offline with a local =solarized-theme= checkout (omitting Cask's =package-lint= step):
 
 #+begin_src shell
 make check SOLARIZED_DIR=/path/to/solarized-theme
 #+end_src
 
-This offline invocation omits the separate =package-lint= check, which
-is supplied by Cask in CI.
-
 * License
 
-GPL-3.0. See [[https://github.com/conao3/iceberg-theme.el/blob/master/LICENSE][LICENSE]] for details.
-
-Copyright (c) Naoya Yamashita
-
-* Author
-
-Naoya Yamashita ([[https://github.com/conao3][conao3]])
+GPL-3.0. See [[LICENSE][LICENSE]] for details. Copyright (C) conao3.
